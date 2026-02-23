@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection('case-studies');
+  return caseStudies.map(study => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+interface Props {
+  study: CollectionEntry<'case-studies'>;
+}
+
+const { study } = Astro.props;
+const { Content } = await study.render();
+
+const categoryLabels: Record<string, string> = {
+  'digital-capture': 'Digital Capture',
+  'building-performance': 'Building Performance',
+  'both': 'Digital Capture + Performance'
+};
+
+const categoryColors: Record<string, string> = {
+  'digital-capture': '#0f7173',
+  'building-performance': '#e07a5f',
+  'both': '#1a1a2e'
+};
+
+const color = categoryColors[study.data.category];
+---
+
+<BaseLayout
+  title={`${study.data.title} | Case Study | Kanna Spatial`}
+  description={study.data.description}
+>
+  <!-- Hero Image -->
+  <section class="pt-24">
+    <div
+      class="h-[400px] w-full flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase"
+      style={`background: linear-gradient(135deg, ${color}15, ${color}05);`}
+    >
+      Project Hero Image
+    </div>
+  </section>
+
+  <!-- Header -->
+  <section class="py-12 px-[clamp(24px,4vw,64px)]">
+    <div class="max-w-[800px] mx-auto">
+      <p
+        class="text-xs font-semibold tracking-wider uppercase mb-4"
+        style={`color: ${color};`}
+      >
+        {categoryLabels[study.data.category]}
+      </p>
+
+      <h1 class="font-serif text-[clamp(36px,5vw,56px)] tracking-[-0.02em] mb-6">
+        {study.data.title}
+      </h1>
+
+      <!-- Meta Bar -->
+      <div class="flex flex-wrap gap-6 text-sm text-kanna-dark/50 border-b border-kanna-dark/[0.08] pb-6">
+        {study.data.client && (
+          <div>
+            <span class="font-medium text-kanna-dark/70">Client:</span> {study.data.client}
+          </div>
+        )}
+        <div>
+          <span class="font-medium text-kanna-dark/70">Location:</span> {study.data.location}
+        </div>
+        <div>
+          <span class="font-medium text-kanna-dark/70">Date:</span> {study.data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="flex flex-wrap gap-2 mt-6">
+        {study.data.services.map(service => (
+          <span
+            class="text-xs py-1.5 px-3 rounded-full font-medium"
+            style={`background: ${color}10; color: ${color};`}
+          >
+            {service}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  {study.data.stats && study.data.stats.length > 0 && (
+    <section class="py-8 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+      <div class="max-w-[800px] mx-auto">
+        <div class="flex flex-wrap justify-center gap-12">
+          {study.data.stats.map(stat => (
+            <div class="text-center">
+              <div class="font-serif text-3xl mb-1" style={`color: ${color};`}>{stat.value}</div>
+              <div class="text-xs text-kanna-dark/40 uppercase tracking-wider">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Content -->
+  <section class="py-12 px-[clamp(24px,4vw,64px)]">
+    <div class="max-w-[720px] mx-auto prose prose-lg prose-slate">
+      <Content />
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Have a similar "
+    highlightWord="project?"
+    subtext="Let's discuss how we can help capture or assess your building."
+    primaryCta={{ label: "Get in Touch", href: "/contact" }}
+    secondaryCta={{ label: "View More Case Studies", href: "/case-studies" }}
+  />
+</BaseLayout>
+
+<style>
+  .prose h2 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .prose p {
+    color: rgba(26, 26, 46, 0.65);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .prose ul {
+    color: rgba(26, 26, 46, 0.65);
+    font-weight: 300;
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+const navLinks = [
+  { label: 'Services', href: '#', hasDropdown: true },
+  { label: 'Case Studies', href: '/case-studies' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Blog', href: '/blog' },
+];
+
+const serviceLinks = [
+  { label: 'Digital Capture', href: '/digital-capture', color: 'teal', desc: 'LiDAR scanning, 3D tours, scan-to-BIM' },
+  { label: 'Building Performance', href: '/building-performance', color: 'warm', desc: 'Airtightness testing, thermography' },
+];
+---
+
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-400">
+  <div class="max-w-[1200px] mx-auto px-[clamp(24px,4vw,64px)] h-[72px] flex justify-between items-center">
+    <!-- Logo -->
+    <a href="/" class="flex items-baseline gap-2 no-underline">
+      <span class="font-serif text-[28px] text-kanna-dark tracking-[-0.02em]">Kanna</span>
+      <span class="text-[10px] tracking-[0.15em] uppercase text-kanna-teal font-semibold">Spatial</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden lg:flex items-center gap-9">
+      {navLinks.map(link => (
+        link.hasDropdown ? (
+          <div class="relative group">
+            <button class="text-sm text-kanna-dark opacity-70 hover:opacity-100 transition-opacity flex items-center gap-1">
+              {link.label}
+              <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <!-- Dropdown -->
+            <div class="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div class="bg-white rounded-xl shadow-lg border border-kanna-dark/[0.06] p-4 min-w-[280px]">
+                {serviceLinks.map(service => (
+                  <a
+                    href={service.href}
+                    class={`block p-3 rounded-lg hover:bg-kanna-${service.color}-light/30 transition-colors mb-1 last:mb-0`}
+                  >
+                    <span class={`block text-sm font-semibold text-kanna-${service.color}`}>{service.label}</span>
+                    <span class="block text-xs text-kanna-dark/50 mt-0.5">{service.desc}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={link.href}
+            class="text-sm text-kanna-dark opacity-70 hover:opacity-100 transition-opacity no-underline"
+          >
+            {link.label}
+          </a>
+        )
+      ))}
+      <a
+        href="/contact"
+        class="text-[13px] text-white bg-kanna-dark hover:bg-kanna-teal px-6 py-2.5 rounded-md font-medium transition-colors no-underline"
+      >
+        Get a Quote
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="lg:hidden p-2" aria-label="Toggle menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 top-[72px] bg-kanna-bg z-40">
+    <div class="px-6 py-8 space-y-6">
+      <div class="space-y-2">
+        <p class="text-xs text-kanna-dark/40 uppercase tracking-wider mb-3">Services</p>
+        {serviceLinks.map(service => (
+          <a
+            href={service.href}
+            class={`block py-3 border-b border-kanna-dark/[0.06] text-lg text-kanna-${service.color}`}
+          >
+            {service.label}
+          </a>
+        ))}
+      </div>
+      <div class="space-y-0">
+        {navLinks.filter(l => !l.hasDropdown).map(link => (
+          <a
+            href={link.href}
+            class="block py-3 border-b border-kanna-dark/[0.06] text-lg text-kanna-dark"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+      <a
+        href="/contact"
+        class="block text-center text-white bg-kanna-dark py-4 rounded-lg font-medium mt-8"
+      >
+        Get a Quote
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Scroll effect for nav
+  const nav = document.getElementById('main-nav');
+
+  function updateNav() {
+    if (window.scrollY > 50) {
+      nav?.classList.add('bg-kanna-bg/95', 'backdrop-blur-xl', 'border-b', 'border-kanna-dark/[0.08]');
+    } else {
+      nav?.classList.remove('bg-kanna-bg/95', 'backdrop-blur-xl', 'border-b', 'border-kanna-dark/[0.08]');
+    }
+  }
+
+  window.addEventListener('scroll', updateNav);
+  updateNav();
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+
+  menuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+    if (mobileMenu?.classList.contains('hidden')) {
+      menuIcon?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+    } else {
+      menuIcon?.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+    }
+  });
+</script>
+
+<style>
+  /* Fix for Tailwind dynamic classes */
+  .hover\:bg-kanna-teal-light\/30:hover { background-color: rgb(214 240 240 / 0.3); }
+  .hover\:bg-kanna-warm-light\/30:hover { background-color: rgb(253 240 236 / 0.3); }
+  .text-kanna-teal { color: #0F7173; }
+  .text-kanna-warm { color: #E07A5F; }
+  .bg-kanna-bg\/95 { background-color: rgb(250 250 248 / 0.95); }
+  .border-kanna-dark\/\[0\.08\] { border-color: rgb(26 26 46 / 0.08); }
+  .border-kanna-dark\/\[0\.06\] { border-color: rgb(26 26 46 / 0.06); }
+</style>

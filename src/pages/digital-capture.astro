@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const services = [
+  {
+    id: 'lidar',
+    title: 'LiDAR Scanning & Point Cloud Surveys',
+    description: 'High-density laser scanning that captures millions of measurement points per second. We deliver registered, georeferenced point clouds that serve as the definitive record of your building — accurate to within 0.5mm.',
+    deliverables: 'Registered point cloud (E57, LAS, RCP), 2D floor plans, sections, elevations, measured survey drawings',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <circle cx="14" cy="14" r="3" /><circle cx="14" cy="14" r="7" opacity="0.5" /><circle cx="14" cy="14" r="11" opacity="0.25" />
+      <line x1="14" y1="1" x2="14" y2="5" /><line x1="14" y1="23" x2="14" y2="27" />
+      <line x1="1" y1="14" x2="5" y2="14" /><line x1="23" y1="14" x2="27" y2="14" />
+    </svg>`
+  },
+  {
+    id: 'bim',
+    title: 'Scan-to-BIM',
+    description: 'We convert point cloud data into intelligent Revit models at your required Level of Detail. From LOD 200 concept models to LOD 400 fabrication-ready models, we build BIM assets that your design team can work from immediately.',
+    deliverables: 'Revit model (RVT), IFC, COBie data, model audit report',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <path d="M4 20L14 26L24 20" /><path d="M4 14L14 20L24 14" /><path d="M4 8L14 14L24 8L14 2L4 8Z" />
+    </svg>`
+  },
+  {
+    id: 'matterport',
+    title: 'Matterport 3D Virtual Tours',
+    description: 'Immersive, walkable 3D tours that let stakeholders explore your building from anywhere. Perfect for client presentations, remote inspections, facilities management, and marketing.',
+    deliverables: 'Hosted 3D tour (shareable link), schematic floor plans, measurement data, point cloud export',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <rect x="3" y="5" width="22" height="16" rx="2" /><polygon points="11,10 11,18 19,14" fill="white" stroke="none" />
+      <line x1="14" y1="21" x2="14" y2="25" /><line x1="9" y1="25" x2="19" y2="25" />
+    </svg>`
+  },
+  {
+    id: 'twin',
+    title: 'Digital Twin Creation',
+    description: 'A living digital replica of your building that combines 3D spatial data with performance information. Use it for ongoing asset management, planned maintenance, retrofit planning, or as a platform for integrating IoT sensor data.',
+    deliverables: 'Digital twin platform access, integrated 3D model + data layers, training session',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <rect x="3" y="3" width="10" height="10" rx="1" /><rect x="15" y="3" width="10" height="10" rx="1" />
+      <rect x="3" y="15" width="10" height="10" rx="1" /><rect x="15" y="15" width="10" height="10" rx="1" />
+      <line x1="13" y1="8" x2="15" y2="8" /><line x1="8" y1="13" x2="8" y2="15" />
+      <line x1="20" y1="13" x2="20" y2="15" /><line x1="13" y1="20" x2="15" y2="20" />
+    </svg>`
+  },
+  {
+    id: 'heritage',
+    title: 'Heritage & Conservation Recording',
+    description: 'Detailed measured building surveys for listed buildings, conservation areas, and heritage assets. We produce records that meet Historic Environment Scotland and ICOMOS documentation standards.',
+    deliverables: 'Heritage recording report, measured drawings, point cloud archive, photographic record',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <path d="M5 25V11L14 3L23 11V25H5Z" /><rect x="10" y="16" width="8" height="9" />
+      <line x1="14" y1="16" x2="14" y2="25" /><circle cx="14" cy="11" r="2" />
+    </svg>`
+  },
+  {
+    id: 'drone',
+    title: 'Drone Aerial Surveys & Photogrammetry',
+    description: 'CAA-licensed drone surveys for roof inspections, site context photography, photogrammetric modelling, and large-area mapping. We capture perspectives that ground-based surveys simply cannot reach.',
+    deliverables: 'Orthomosaic maps, 3D photogrammetric models, high-resolution aerial photography',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <ellipse cx="14" cy="14" rx="4" ry="2" /><line x1="6" y1="10" x2="10" y2="12" /><line x1="22" y1="10" x2="18" y2="12" />
+      <line x1="6" y1="18" x2="10" y2="16" /><line x1="22" y1="18" x2="18" y2="16" />
+      <circle cx="5" cy="9" r="2" /><circle cx="23" cy="9" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="23" cy="19" r="2" />
+    </svg>`
+  }
+];
+
+const equipment = [
+  { name: 'Matterport Pro 3', desc: 'LiDAR + photogrammetry capture', spec: '99% accuracy' },
+  { name: 'Leica BLK360', desc: 'Survey-grade LiDAR scanner', spec: 'Available for larger projects' },
+  { name: 'DJI Drone Platform', desc: 'Aerial thermography & photogrammetry', spec: 'CAA licensed' },
+  { name: 'Processing Suite', desc: 'ReCap, Revit, CloudCompare, Matterport', spec: 'Full pipeline' },
+];
+
+const useCases = [
+  { who: 'Architects', need: 'Accurate as-built data to design from. No more site visits with a tape measure.' },
+  { who: 'Housing Associations', need: 'Digital records of stock condition across your portfolio.' },
+  { who: 'Heritage Organisations', need: 'Preservation-quality records of listed buildings and conservation areas.' },
+  { who: 'Facilities Managers', need: 'Interactive 3D models for maintenance planning and asset management.' },
+  { who: 'Contractors', need: 'Clash detection and coordination before you break ground.' },
+  { who: 'Property Developers', need: 'Marketing tours and pre-construction documentation.' },
+];
+---
+
+<BaseLayout
+  title="3D Scanning & Digital Twin Services | LiDAR, Matterport, Scan-to-BIM | Kanna Spatial"
+  description="Professional LiDAR scanning, Matterport 3D tours, scan-to-BIM modelling, and digital twin creation across the UK. Survey-grade accuracy from a Chartered Architectural Technologist."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full"
+      style="background: linear-gradient(135deg, rgba(15,113,115,0.04) 0%, transparent 60%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto relative">
+      <div class="inline-block py-1.5 px-4 rounded-full bg-kanna-teal/[0.08] mb-6">
+        <span class="text-[13px] tracking-[0.15em] uppercase text-kanna-teal font-semibold">Digital Capture</span>
+      </div>
+
+      <h1 class="font-serif text-[clamp(44px,6vw,72px)] leading-[1.08] tracking-[-0.03em] mb-7 max-w-[700px]">
+        Every dimension.<br />
+        Every detail. <span class="italic text-kanna-teal">Captured.</span>
+      </h1>
+
+      <p class="text-lg leading-relaxed text-kanna-dark/60 max-w-[560px] mb-10 font-light">
+        We create millimetre-accurate digital replicas of buildings using LiDAR scanning, photogrammetry, and immersive 3D technology. Whether you need a scan-to-BIM model, a digital twin, or an immersive virtual tour — we capture your building exactly as it is.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="/contact" class="text-[15px] text-white bg-kanna-teal hover:bg-kanna-teal-hover px-8 py-3.5 rounded-lg font-medium transition-colors">
+          Discuss Your Project
+        </a>
+        <a href="/case-studies" class="text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors">
+          View Case Studies
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="py-20 pb-24 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Our Services" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-14 max-w-[500px]">
+        Six ways to capture your building.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {services.map(service => (
+          <ServiceCard
+            type="digital"
+            title={service.title}
+            description={service.description}
+            deliverables={service.deliverables}
+            icon={service.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Equipment & Technology" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        Professional-grade tools.
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {equipment.map(eq => (
+          <div class="p-7 rounded-xl bg-white border border-kanna-dark/[0.06]">
+            <div class="h-24 rounded-lg bg-kanna-teal/[0.04] flex items-center justify-center mb-4 text-[11px] text-kanna-dark/20 tracking-wider uppercase">
+              Equipment Photo
+            </div>
+            <h4 class="text-[15px] font-semibold mb-1">{eq.name}</h4>
+            <p class="text-[13px] text-kanna-dark/50 font-light mb-2">{eq.desc}</p>
+            <span class="inline-block text-[11px] py-1 px-2.5 rounded-full bg-kanna-teal/[0.08] text-kanna-teal font-medium">
+              {eq.spec}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="py-20 pb-24 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Who It's For" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        Who uses digital capture?
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {useCases.map((uc, i) => (
+          <div class={`p-6 rounded-xl border border-kanna-dark/[0.06] flex gap-4 items-start ${i % 2 === 0 ? 'bg-kanna-bg' : 'bg-white'}`}>
+            <div class="w-2 h-2 rounded-full bg-kanna-teal mt-2 shrink-0"></div>
+            <div>
+              <h4 class="text-base font-semibold mb-1">{uc.who}</h4>
+              <p class="text-sm text-kanna-dark/55 font-light leading-relaxed">{uc.need}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Need to capture "
+    highlightWord="your building?"
+    subtext="Tell us about your project and we'll recommend the right approach. No obligation, no jargon."
+    primaryCta={{ label: "Get in Touch", href: "/contact" }}
+    secondaryCta={{ label: "Call Us", href: "tel:+44" }}
+    accentColor="teal"
+  />
+</BaseLayout>

@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const categoryLabels: Record<string, string> = {
+  'digital-capture': 'Digital Capture',
+  'building-performance': 'Building Performance',
+  'industry': 'Industry News'
+};
+
+const categoryColors: Record<string, string> = {
+  'digital-capture': '#0f7173',
+  'building-performance': '#e07a5f',
+  'industry': '#1a1a2e'
+};
+
+const color = categoryColors[post.data.category];
+---
+
+<BaseLayout
+  title={`${post.data.title} | Blog | Kanna Spatial`}
+  description={post.data.description}
+>
+  <!-- Article Schema -->
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": post.data.title,
+    "description": post.data.description,
+    "datePublished": post.data.date.toISOString(),
+    "author": {
+      "@type": "Organization",
+      "name": "Kanna Spatial"
+    }
+  })} />
+
+  <article class="pt-40 pb-24">
+    <!-- Header -->
+    <header class="px-[clamp(24px,4vw,64px)] mb-12">
+      <div class="max-w-[720px] mx-auto">
+        <div class="flex items-center gap-3 mb-4">
+          <span
+            class="text-xs font-semibold tracking-wider uppercase"
+            style={`color: ${color};`}
+          >
+            {categoryLabels[post.data.category]}
+          </span>
+          <span class="text-kanna-dark/30">·</span>
+          <span class="text-sm text-kanna-dark/50">
+            {post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+          </span>
+          {post.data.readTime && (
+            <>
+              <span class="text-kanna-dark/30">·</span>
+              <span class="text-sm text-kanna-dark/50">{post.data.readTime}</span>
+            </>
+          )}
+        </div>
+
+        <h1 class="font-serif text-[clamp(32px,5vw,48px)] tracking-[-0.02em] leading-[1.15] mb-6">
+          {post.data.title}
+        </h1>
+
+        <p class="text-lg text-kanna-dark/60 font-light">
+          {post.data.description}
+        </p>
+      </div>
+    </header>
+
+    <!-- Featured Image Placeholder -->
+    <div class="px-[clamp(24px,4vw,64px)] mb-12">
+      <div class="max-w-[900px] mx-auto">
+        <div
+          class="h-[400px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase"
+          style={`background: linear-gradient(135deg, ${color}10, ${color}05);`}
+        >
+          Featured Image
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="px-[clamp(24px,4vw,64px)]">
+      <div class="max-w-[720px] mx-auto prose prose-lg">
+        <Content />
+      </div>
+    </div>
+
+    <!-- Tags -->
+    {post.data.tags && post.data.tags.length > 0 && (
+      <div class="px-[clamp(24px,4vw,64px)] mt-12">
+        <div class="max-w-[720px] mx-auto">
+          <div class="flex flex-wrap gap-2 pt-8 border-t border-kanna-dark/[0.08]">
+            {post.data.tags.map(tag => (
+              <span class="text-xs py-1.5 px-3 rounded-full bg-kanna-dark/[0.04] text-kanna-dark/50">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- Back to Blog -->
+    <div class="px-[clamp(24px,4vw,64px)] mt-12">
+      <div class="max-w-[720px] mx-auto">
+        <a href="/blog" class="inline-flex items-center gap-2 text-sm text-kanna-teal hover:underline">
+          &larr; Back to all articles
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose h2 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a2e;
+  }
+  .prose h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: #1a1a2e;
+  }
+  .prose p {
+    color: rgba(26, 26, 46, 0.65);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .prose ul, .prose ol {
+    color: rgba(26, 26, 46, 0.65);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose strong {
+    color: #1a1a2e;
+    font-weight: 600;
+  }
+  .prose a {
+    color: #0f7173;
+    text-decoration: underline;
+  }
+  .prose blockquote {
+    border-left: 3px solid #0f7173;
+    padding-left: 1.5rem;
+    font-style: italic;
+    color: rgba(26, 26, 46, 0.7);
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  text: string;
+  color?: 'teal' | 'warm' | 'dark';
+}
+
+const { text, color = 'teal' } = Astro.props;
+
+const colorClasses = {
+  teal: 'text-kanna-teal',
+  warm: 'text-kanna-warm',
+  dark: 'text-kanna-dark/40'
+};
+---
+
+<p class={`section-label mb-4 ${colorClasses[color]}`}>
+  {text}
+</p>

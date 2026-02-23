@@ -1,0 +1,50 @@
+---
+interface Props {
+  headline: string;
+  highlightWord: string;
+  subtext: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  accentColor?: 'teal' | 'warm';
+}
+
+const {
+  headline,
+  highlightWord,
+  subtext,
+  primaryCta,
+  secondaryCta,
+  accentColor = 'teal'
+} = Astro.props;
+
+const accentClass = accentColor === 'warm' ? 'text-[#f4a261]' : 'text-kanna-teal-hover';
+const btnClass = accentColor === 'warm' ? 'bg-kanna-warm hover:bg-kanna-warm-dark' : 'bg-kanna-teal hover:bg-kanna-teal-hover';
+---
+
+<section class="py-[100px] px-[clamp(24px,4vw,64px)] bg-kanna-dark text-center">
+  <div class="max-w-[600px] mx-auto">
+    <h2 class="font-serif text-[length:var(--font-size-section)] leading-[1.2] mb-6 text-white">
+      {headline.replace(highlightWord, '')}
+      <span class={`italic ${accentClass}`}>{highlightWord}</span>
+    </h2>
+    <p class="text-[17px] leading-relaxed text-white/50 mb-10 font-light">
+      {subtext}
+    </p>
+    <div class="flex gap-4 justify-center flex-wrap">
+      <a
+        href={primaryCta.href}
+        class={`px-9 py-4 ${btnClass} text-white rounded-lg font-medium text-[15px] transition-colors`}
+      >
+        {primaryCta.label}
+      </a>
+      {secondaryCta && (
+        <a
+          href={secondaryCta.href}
+          class="px-9 py-4 bg-transparent text-white border border-white/20 rounded-lg font-medium text-[15px] hover:bg-white/5 transition-colors"
+        >
+          {secondaryCta.label}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

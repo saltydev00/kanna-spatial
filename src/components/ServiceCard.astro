@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  deliverables: string;
+  standard?: string;
+  type: 'digital' | 'performance';
+}
+
+const { title, description, icon, deliverables, standard, type } = Astro.props;
+
+const isTeal = type === 'digital';
+const gradientClass = isTeal
+  ? 'bg-gradient-to-br from-kanna-teal to-[#14a3a5]'
+  : 'bg-gradient-to-br from-kanna-warm to-[#f4a261]';
+const hoverBg = isTeal ? 'hover:bg-[#f0fafa]' : 'hover:bg-[#fdf5f2]';
+const hoverBorder = isTeal ? 'hover:border-kanna-teal/20' : 'hover:border-kanna-warm/20';
+const tagBg = isTeal ? 'bg-kanna-teal/[0.08]' : 'bg-kanna-warm/[0.08]';
+const tagText = isTeal ? 'text-kanna-teal' : 'text-kanna-warm-dark';
+const deliverableBg = isTeal ? 'bg-kanna-teal/[0.03]' : 'bg-kanna-warm/[0.03]';
+const accentColor = isTeal ? 'text-kanna-teal' : 'text-kanna-warm';
+---
+
+<div
+  class={`p-9 rounded-2xl bg-kanna-bg border border-kanna-dark/[0.06] transition-all duration-300 cursor-pointer ${hoverBg} ${hoverBorder}`}
+>
+  <!-- Icon -->
+  <div class={`w-11 h-11 rounded-[10px] ${gradientClass} flex items-center justify-center mb-5`}>
+    <Fragment set:html={icon} />
+  </div>
+
+  <!-- Title -->
+  <h3 class="text-lg font-semibold mb-3 tracking-[-0.01em]">{title}</h3>
+
+  <!-- Description -->
+  <p class="text-sm leading-relaxed text-kanna-dark/55 mb-4 font-light">{description}</p>
+
+  <!-- Standard Badge -->
+  {standard && (
+    <div class="flex gap-2 mb-3">
+      <span class={`text-[11px] py-1 px-2.5 rounded-full ${tagBg} ${tagText} font-medium`}>
+        {standard}
+      </span>
+    </div>
+  )}
+
+  <!-- Deliverables -->
+  <div class={`p-3 rounded-lg ${deliverableBg} text-xs text-kanna-dark/50 leading-relaxed`}>
+    <span class={`font-semibold ${accentColor}`}>Deliverables:</span> {deliverables}
+  </div>
+</div>

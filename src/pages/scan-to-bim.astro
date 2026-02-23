@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const lodLevels = [
+  { level: 'LOD 200', title: 'Concept', desc: 'Basic massing and approximate geometry. Suitable for early-stage feasibility.' },
+  { level: 'LOD 300', title: 'Design', desc: 'Accurate geometry with defined dimensions. The standard for most design coordination.' },
+  { level: 'LOD 350', title: 'Construction', desc: 'Detailed elements with connections and interfaces. For coordination and clash detection.' },
+  { level: 'LOD 400', title: 'Fabrication', desc: 'Fabrication-ready detail including assembly information. For specialist trade packages.' },
+];
+
+const deliverables = [
+  'Revit Model (.rvt)',
+  'IFC Export',
+  'COBie Data',
+  'Model Audit Report',
+  'Source Point Cloud',
+  '2D CAD Extractions'
+];
+
+const process = [
+  { step: '1', title: 'Scan', desc: 'We capture your building using LiDAR scanning equipment' },
+  { step: '2', title: 'Register', desc: 'Point clouds are registered and georeferenced' },
+  { step: '3', title: 'Model', desc: 'Revit model is built from the point cloud at your required LOD' },
+  { step: '4', title: 'QA', desc: 'Model is audited against the point cloud for accuracy' },
+  { step: '5', title: 'Deliver', desc: 'You receive the model, point cloud, and documentation' },
+];
+---
+
+<BaseLayout
+  title="Scan to BIM Services UK | Point Cloud to Revit | Kanna Spatial"
+  description="Professional scan-to-BIM modelling services. We convert LiDAR point clouds to intelligent Revit models at LOD 200-400 for architects, engineers, and BIM managers across the UK."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full"
+      style="background: linear-gradient(135deg, rgba(15,113,115,0.04) 0%, transparent 60%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto relative">
+      <div class="inline-block py-1.5 px-4 rounded-full bg-kanna-teal/[0.08] mb-6">
+        <span class="text-[13px] tracking-[0.15em] uppercase text-kanna-teal font-semibold">Digital Capture</span>
+      </div>
+
+      <h1 class="font-serif text-[clamp(40px,5vw,64px)] leading-[1.08] tracking-[-0.03em] mb-7 max-w-[700px]">
+        Scan-to-BIM<br />
+        <span class="italic text-kanna-teal">Services</span>
+      </h1>
+
+      <p class="text-lg leading-relaxed text-kanna-dark/60 max-w-[560px] mb-10 font-light">
+        We convert point cloud data into intelligent Revit models at your required Level of Detail. From LOD 200 concept models to LOD 400 fabrication-ready models — BIM assets your design team can work from immediately.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="/contact" class="text-[15px] text-white bg-kanna-teal hover:bg-kanna-teal-hover px-8 py-3.5 rounded-lg font-medium transition-colors">
+          Discuss Your Project
+        </a>
+        <a href="/digital-capture" class="text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors">
+          All Capture Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOD LEVELS -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Level of Detail" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        Understanding LOD
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {lodLevels.map(lod => (
+          <div class="p-6 rounded-xl bg-kanna-bg border border-kanna-dark/[0.06]">
+            <div class="font-serif text-2xl text-kanna-teal mb-1">{lod.level}</div>
+            <h3 class="font-semibold text-base mb-2">{lod.title}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light leading-relaxed">{lod.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Our Process" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        How scan-to-BIM works
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+        {process.map((p, i) => (
+          <div class="relative">
+            <div class="w-10 h-10 rounded-full bg-kanna-teal text-white flex items-center justify-center font-semibold mb-4">
+              {p.step}
+            </div>
+            <h3 class="font-semibold text-base mb-2">{p.title}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light">{p.desc}</p>
+            {i < process.length - 1 && (
+              <div class="hidden md:block absolute top-5 left-14 w-[calc(100%-3rem)] border-t border-dashed border-kanna-dark/10"></div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <SectionLabel text="Deliverables" />
+        <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-6">
+          What you receive
+        </h2>
+        <div class="grid grid-cols-2 gap-3">
+          {deliverables.map(d => (
+            <div class="flex items-center gap-3 py-2">
+              <span class="text-kanna-teal">&#10003;</span>
+              <span class="text-base">{d}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div
+        class="h-[350px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border border-kanna-teal/10"
+        style="background: linear-gradient(135deg, rgba(15,113,115,0.08), rgba(15,113,115,0.02));"
+      >
+        Revit Model Screenshot
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Need scan-to-BIM for your "
+    highlightWord="project?"
+    subtext="Tell us about your requirements and we'll provide a quote with turnaround times."
+    primaryCta={{ label: "Get a Quote", href: "/contact" }}
+    secondaryCta={{ label: "Call Us", href: "tel:+44" }}
+  />
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+const serviceLinks = [
+  { label: 'LiDAR Scanning', href: '/digital-capture' },
+  { label: '3D Virtual Tours', href: '/digital-capture' },
+  { label: 'Scan-to-BIM', href: '/scan-to-bim' },
+  { label: 'Airtightness Testing', href: '/building-performance' },
+  { label: 'Thermography', href: '/building-performance' },
+  { label: 'In-situ U-values', href: '/building-performance' },
+];
+
+const companyLinks = [
+  { label: 'About', href: '/about' },
+  { label: 'Case Studies', href: '/case-studies' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const connectLinks = [
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/kanna-spatial' },
+  { label: 'Instagram', href: 'https://instagram.com/kannaspatial' },
+  { label: 'Email Us', href: 'mailto:connor@kannaspatial.co.uk' },
+];
+---
+
+<footer class="bg-[#151525] text-white/40 pt-16 pb-10 px-[clamp(24px,4vw,64px)]">
+  <div class="max-w-[1200px] mx-auto">
+    <!-- Main Footer Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-12 mb-12">
+      <!-- Brand Column -->
+      <div class="lg:col-span-1">
+        <div class="flex items-baseline gap-2 mb-4">
+          <span class="font-serif text-2xl text-white">Kanna</span>
+          <span class="text-[9px] tracking-[0.15em] uppercase text-kanna-teal font-semibold">Spatial</span>
+        </div>
+        <p class="text-sm leading-relaxed max-w-[280px] font-light">
+          Spatial technology and building performance consultancy. Based in Glasgow. Working across the UK.
+        </p>
+      </div>
+
+      <!-- Services Column -->
+      <div>
+        <p class="text-[13px] font-semibold text-white/70 tracking-[0.05em] mb-4">Services</p>
+        <ul class="space-y-2.5">
+          {serviceLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-sm font-light hover:text-white/80 transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div>
+        <p class="text-[13px] font-semibold text-white/70 tracking-[0.05em] mb-4">Company</p>
+        <ul class="space-y-2.5">
+          {companyLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-sm font-light hover:text-white/80 transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Connect Column -->
+      <div>
+        <p class="text-[13px] font-semibold text-white/70 tracking-[0.05em] mb-4">Connect</p>
+        <ul class="space-y-2.5">
+          {connectLinks.map(link => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm font-light hover:text-white/80 transition-colors"
+                target={link.href.startsWith('http') ? '_blank' : undefined}
+                rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-white/[0.06] pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[13px] font-light">
+      <span>&copy; 2026 Kanna Ltd. All rights reserved.</span>
+      <div class="flex gap-6">
+        <a href="/privacy" class="hover:text-white/80 transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-white/80 transition-colors">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

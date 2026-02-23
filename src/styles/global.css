@@ -1,0 +1,96 @@
+/* Google Fonts - must be first */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap');
+
+@import "tailwindcss";
+
+/* Kanna Design System - Tailwind v4 Theme */
+@theme {
+  /* Colors */
+  --color-kanna-dark: #1A1A2E;
+  --color-kanna-teal: #0F7173;
+  --color-kanna-teal-light: #D6F0F0;
+  --color-kanna-teal-hover: #14a3a5;
+  --color-kanna-warm: #E07A5F;
+  --color-kanna-warm-light: #FDF0EC;
+  --color-kanna-warm-dark: #c66a4f;
+  --color-kanna-bg: #FAFAF8;
+  --color-kanna-footer: #151525;
+
+  /* Font Families */
+  --font-serif: 'Instrument Serif', serif;
+  --font-sans: 'DM Sans', sans-serif;
+
+  /* Font Sizes - Clamp for responsive */
+  --font-size-hero: clamp(48px, 7vw, 88px);
+  --font-size-section: clamp(36px, 4vw, 52px);
+  --font-size-subhead: clamp(24px, 3vw, 32px);
+  --font-size-body-lg: 19px;
+  --font-size-body: 16px;
+  --font-size-small: 13px;
+  --font-size-tag: 12px;
+
+  /* Spacing */
+  --spacing-section: 100px;
+  --spacing-section-mobile: 80px;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-kanna-dark);
+  background-color: var(--color-kanna-bg);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Section Label Style */
+.section-label {
+  font-size: var(--font-size-small);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Fade-in animation for scroll-triggered elements */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays */
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+.fade-in-delay-4 { transition-delay: 0.4s; }
+
+/* Custom focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-kanna-teal);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-kanna-teal-light);
+  color: var(--color-kanna-dark);
+}

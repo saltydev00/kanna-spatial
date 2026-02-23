@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const services = [
+  'LiDAR Scanning & Point Clouds',
+  'Scan-to-BIM Modelling',
+  'Matterport 3D Virtual Tours',
+  'Heritage Recording',
+  'Drone Aerial Surveys',
+  'Digital Twin Creation'
+];
+
+const locations = [
+  'Glasgow', 'Edinburgh', 'Aberdeen', 'Dundee', 'Inverness',
+  'Stirling', 'Perth', 'Highlands', 'Central Belt'
+];
+---
+
+<BaseLayout
+  title="3D Scanning Scotland | LiDAR & Laser Scanning Services | Kanna Spatial"
+  description="Professional 3D laser scanning and LiDAR survey services across Scotland. Based in Glasgow, we deliver accurate point clouds, scan-to-BIM models, and 3D virtual tours throughout Scotland."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full"
+      style="background: linear-gradient(135deg, rgba(15,113,115,0.04) 0%, transparent 60%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto relative">
+      <div class="inline-block py-1.5 px-4 rounded-full bg-kanna-teal/[0.08] mb-6">
+        <span class="text-[13px] tracking-[0.15em] uppercase text-kanna-teal font-semibold">Scotland</span>
+      </div>
+
+      <h1 class="font-serif text-[clamp(40px,5vw,64px)] leading-[1.08] tracking-[-0.03em] mb-7 max-w-[700px]">
+        3D Scanning Services<br />
+        <span class="italic text-kanna-teal">Across Scotland</span>
+      </h1>
+
+      <p class="text-lg leading-relaxed text-kanna-dark/60 max-w-[560px] mb-10 font-light">
+        From Glasgow to the Highlands, we provide professional LiDAR scanning and 3D capture services across Scotland. Survey-grade accuracy from a Chartered Architectural Technologist.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="/contact" class="text-[15px] text-white bg-kanna-teal hover:bg-kanna-teal-hover px-8 py-3.5 rounded-lg font-medium transition-colors">
+          Get a Quote
+        </a>
+        <a href="/digital-capture" class="text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors">
+          View All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Our Services" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        What we offer in Scotland
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {services.map(service => (
+          <div class="p-6 rounded-xl bg-kanna-bg border border-kanna-dark/[0.06] hover:border-kanna-teal/20 transition-colors">
+            <div class="w-2 h-2 rounded-full bg-kanna-teal mb-4"></div>
+            <h3 class="font-semibold text-base">{service}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <SectionLabel text="Coverage" />
+        <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-6">
+          Scotland-wide service
+        </h2>
+        <p class="text-base leading-relaxed text-kanna-dark/60 font-light mb-8">
+          Based in Glasgow, we work across Scotland from the Central Belt to the Highlands. Whether you're in Edinburgh, Aberdeen, Inverness, or anywhere in between — we bring the same professional service and survey-grade accuracy.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {locations.map(loc => (
+            <span class="text-sm py-2 px-4 rounded-full bg-white border border-kanna-dark/[0.08]">
+              {loc}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div
+        class="h-[350px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border border-kanna-teal/10"
+        style="background: linear-gradient(135deg, rgba(15,113,115,0.08), rgba(15,113,115,0.02));"
+      >
+        Scotland Map
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Why Kanna" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        Why choose us for 3D scanning in Scotland
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-semibold text-lg mb-3">Local Knowledge</h3>
+          <p class="text-base text-kanna-dark/55 font-light leading-relaxed">
+            Based in Glasgow, we understand Scottish buildings — from Victorian tenements to modern commercial developments.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg mb-3">Professional Standards</h3>
+          <p class="text-base text-kanna-dark/55 font-light leading-relaxed">
+            Operated by a Chartered Architectural Technologist (MCIAT) with calibrated, survey-grade equipment.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg mb-3">Complete Service</h3>
+          <p class="text-base text-kanna-dark/55 font-light leading-relaxed">
+            From scanning to BIM modelling, we handle the entire process in-house with fast turnaround times.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Need 3D scanning in "
+    highlightWord="Scotland?"
+    subtext="Get in touch for a quote. We'll recommend the right approach for your project."
+    primaryCta={{ label: "Get a Quote", href: "/contact" }}
+    secondaryCta={{ label: "Call Us", href: "tel:+44" }}
+  />
+</BaseLayout>

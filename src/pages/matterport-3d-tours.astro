@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const features = [
+  { title: 'Immersive Walkthroughs', desc: 'Navigate through your building as if you were there' },
+  { title: 'Accurate Floor Plans', desc: 'Schematic floor plans generated automatically from the scan' },
+  { title: 'Measurement Tools', desc: 'Measure distances and areas directly in the 3D tour' },
+  { title: 'Cloud Hosted', desc: 'Share via link — no software installation required' },
+  { title: 'Point Cloud Export', desc: 'Download point cloud data for use in CAD/BIM software' },
+  { title: 'Embed Anywhere', desc: 'Embed tours on your website or share on social media' },
+];
+
+const useCases = [
+  { sector: 'Property & Real Estate', desc: 'Marketing tours that let potential buyers explore remotely' },
+  { sector: 'Architecture', desc: 'Document existing conditions for design teams working remotely' },
+  { sector: 'Heritage', desc: 'Create accessible virtual experiences of historic buildings' },
+  { sector: 'Facilities Management', desc: 'Remote inspections and maintenance planning' },
+  { sector: 'Construction', desc: 'Progress documentation and handover records' },
+  { sector: 'Hospitality', desc: 'Showcase venues, hotels, and event spaces' },
+];
+---
+
+<BaseLayout
+  title="Matterport 3D Tours Scotland | Virtual Tour Services | Kanna Spatial"
+  description="Professional Matterport 3D virtual tour services in Scotland. Immersive, walkable 3D tours for property marketing, heritage recording, and facilities management."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full"
+      style="background: linear-gradient(135deg, rgba(15,113,115,0.04) 0%, transparent 60%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto relative">
+      <div class="inline-block py-1.5 px-4 rounded-full bg-kanna-teal/[0.08] mb-6">
+        <span class="text-[13px] tracking-[0.15em] uppercase text-kanna-teal font-semibold">Digital Capture</span>
+      </div>
+
+      <h1 class="font-serif text-[clamp(40px,5vw,64px)] leading-[1.08] tracking-[-0.03em] mb-7 max-w-[700px]">
+        Matterport 3D<br />
+        <span class="italic text-kanna-teal">Virtual Tours</span>
+      </h1>
+
+      <p class="text-lg leading-relaxed text-kanna-dark/60 max-w-[560px] mb-10 font-light">
+        Immersive, walkable 3D tours that let anyone explore your building from anywhere. Perfect for marketing, remote inspections, stakeholder presentations, and creating permanent digital records.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="/contact" class="text-[15px] text-white bg-kanna-teal hover:bg-kanna-teal-hover px-8 py-3.5 rounded-lg font-medium transition-colors">
+          Get a Quote
+        </a>
+        <a href="/digital-capture" class="text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors">
+          All Capture Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO EMBED PLACEHOLDER -->
+  <section class="py-12 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1000px] mx-auto">
+      <div
+        class="aspect-video rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border border-kanna-teal/10"
+        style="background: linear-gradient(135deg, rgba(15,113,115,0.08), rgba(15,113,115,0.02));"
+      >
+        Live Matterport Tour Embed
+      </div>
+      <p class="text-center text-sm text-kanna-dark/40 mt-4">Example: Navigate through one of our completed 3D tours</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Features" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        What's included
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {features.map(f => (
+          <div class="p-6 rounded-xl bg-kanna-bg border border-kanna-dark/[0.06]">
+            <h3 class="font-semibold text-base mb-2">{f.title}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Applications" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        Who uses Matterport tours?
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {useCases.map(uc => (
+          <div class="p-6 rounded-xl bg-white border border-kanna-dark/[0.06]">
+            <h3 class="font-semibold text-base mb-2 text-kanna-teal">{uc.sector}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light">{uc.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Ready to create a 3D "
+    highlightWord="tour?"
+    subtext="Get in touch to discuss your project. We'll help you understand costs and timelines."
+    primaryCta={{ label: "Get a Quote", href: "/contact" }}
+    secondaryCta={{ label: "Call Us", href: "tel:+44" }}
+  />
+</BaseLayout>

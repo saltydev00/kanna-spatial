@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const benefits = [
+  { title: 'Large-Scale Coverage', desc: 'Survey entire building elevations, roofs, and estates in a fraction of the time' },
+  { title: 'Elevated Perspective', desc: 'Capture areas inaccessible to ground-based surveys — roofs, upper floors, awkward angles' },
+  { title: 'RGB Comparison', desc: 'Every thermal image paired with high-resolution visual imagery for context' },
+  { title: 'CAA Licensed', desc: 'Fully licensed drone operations with comprehensive insurance coverage' },
+];
+
+const applications = [
+  'Housing Stock Assessment',
+  'Commercial Building Audits',
+  'Roof Insulation Surveys',
+  'Moisture Ingress Detection',
+  'Solar Panel Inspections',
+  'Estate-Wide Thermal Mapping'
+];
+---
+
+<BaseLayout
+  title="Drone Thermography UK | Aerial Thermal Surveys | Kanna Spatial"
+  description="Professional drone thermographic surveys across the UK. Large-scale thermal imaging for housing stock assessment, commercial buildings, and estate-wide performance audits."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full"
+      style="background: linear-gradient(135deg, rgba(224,122,95,0.04) 0%, transparent 60%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto relative">
+      <div class="inline-block py-1.5 px-4 rounded-full bg-kanna-warm/[0.08] mb-6">
+        <span class="text-[13px] tracking-[0.15em] uppercase text-kanna-warm font-semibold">Building Performance</span>
+      </div>
+
+      <h1 class="font-serif text-[clamp(40px,5vw,64px)] leading-[1.08] tracking-[-0.03em] mb-7 max-w-[700px]">
+        Drone Thermographic<br />
+        <span class="italic text-kanna-warm">Surveys</span>
+      </h1>
+
+      <p class="text-lg leading-relaxed text-kanna-dark/60 max-w-[560px] mb-10 font-light">
+        Large-scale thermal imaging from our CAA-licensed drone platform. Survey entire buildings, estates, and portfolios quickly and efficiently — identifying defects invisible from ground level.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="/contact" class="text-[15px] text-white bg-kanna-warm hover:bg-kanna-warm-dark px-8 py-3.5 rounded-lg font-medium transition-colors">
+          Request a Survey
+        </a>
+        <a href="/building-performance" class="text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors">
+          All Performance Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Advantages" color="warm" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        Why drone thermography?
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {benefits.map(b => (
+          <div class="p-6 rounded-xl bg-kanna-bg border border-kanna-dark/[0.06]">
+            <h3 class="font-semibold text-base mb-2">{b.title}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light leading-relaxed">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Use Cases" color="warm" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        Common applications
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {applications.map(app => (
+          <div class="p-5 rounded-xl bg-white border border-kanna-dark/[0.06] flex items-center gap-4">
+            <div class="w-2 h-2 rounded-full bg-kanna-warm shrink-0"></div>
+            <span class="text-base">{app}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div
+        class="h-[350px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border border-kanna-warm/10"
+        style="background: linear-gradient(135deg, rgba(224,122,95,0.08), rgba(224,122,95,0.02));"
+      >
+        Drone Thermal Image
+      </div>
+      <div>
+        <SectionLabel text="Deliverables" color="warm" />
+        <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-6">
+          What you receive
+        </h2>
+        <ul class="space-y-4 text-base text-kanna-dark/60 font-light">
+          <li class="flex gap-3">
+            <span class="text-kanna-warm">&#10003;</span>
+            Calibrated thermal images with temperature data
+          </li>
+          <li class="flex gap-3">
+            <span class="text-kanna-warm">&#10003;</span>
+            RGB comparison images for visual context
+          </li>
+          <li class="flex gap-3">
+            <span class="text-kanna-warm">&#10003;</span>
+            Annotated defect report with severity ratings
+          </li>
+          <li class="flex gap-3">
+            <span class="text-kanna-warm">&#10003;</span>
+            Recommendations for remediation
+          </li>
+          <li class="flex gap-3">
+            <span class="text-kanna-warm">&#10003;</span>
+            GIS-tagged image locations (for large sites)
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Need drone thermal "
+    highlightWord="surveys?"
+    subtext="Tell us about your project — we'll scope the right approach for your requirements."
+    primaryCta={{ label: "Request a Survey", href: "/contact" }}
+    secondaryCta={{ label: "Call Us", href: "tel:+44" }}
+    accentColor="warm"
+  />
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  href: string;
+  type: 'digital' | 'performance';
+  icon: string;
+}
+
+const { title, description, tags, href, type, icon } = Astro.props;
+
+const isTeal = type === 'digital';
+const gradientClass = isTeal
+  ? 'bg-gradient-to-br from-kanna-teal to-[#14a3a5]'
+  : 'bg-gradient-to-br from-kanna-warm to-[#f4a261]';
+const tagBgClass = isTeal ? 'bg-kanna-teal/[0.08]' : 'bg-kanna-warm/[0.08]';
+const tagTextClass = isTeal ? 'text-kanna-teal' : 'text-kanna-warm-dark';
+const linkClass = isTeal ? 'text-kanna-teal' : 'text-kanna-warm';
+const hoverBgClass = isTeal ? 'group-hover:bg-[#f0fafa]' : 'group-hover:bg-[#fdf5f2]';
+const hoverBorderClass = isTeal ? 'group-hover:border-kanna-teal/20' : 'group-hover:border-kanna-warm/20';
+---
+
+<a
+  href={href}
+  class={`group block p-12 rounded-2xl bg-kanna-bg border border-kanna-dark/[0.06] transition-all duration-400 cursor-pointer ${hoverBgClass} ${hoverBorderClass}`}
+>
+  <!-- Icon -->
+  <div class={`w-12 h-12 rounded-xl ${gradientClass} flex items-center justify-center mb-7`}>
+    <Fragment set:html={icon} />
+  </div>
+
+  <!-- Title -->
+  <h3 class="font-serif text-[32px] font-normal mb-4 tracking-[-0.01em]">
+    {title}
+  </h3>
+
+  <!-- Description -->
+  <p class="text-base leading-relaxed text-kanna-dark/60 mb-7 font-light">
+    {description}
+  </p>
+
+  <!-- Tags -->
+  <div class="flex flex-wrap gap-2 mb-8">
+    {tags.map(tag => (
+      <span class={`text-xs py-1.5 px-3.5 rounded-full ${tagBgClass} ${tagTextClass} font-medium tracking-[0.02em]`}>
+        {tag}
+      </span>
+    ))}
+  </div>
+
+  <!-- Link -->
+  <div class={`flex items-center gap-2 ${linkClass} font-medium text-sm`}>
+    Learn more
+    <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+  </div>
+</a>

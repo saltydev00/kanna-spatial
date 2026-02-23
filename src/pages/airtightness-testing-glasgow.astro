@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const features = [
+  { title: 'BS EN ISO 9972 Compliant', desc: 'Testing to current standards for Building Regulations compliance' },
+  { title: '48-Hour Certificates', desc: 'Results on site, formal certificate within 48 hours' },
+  { title: 'Calibrated Equipment', desc: 'Professional blower door equipment with current calibration' },
+  { title: 'Leakage Detection', desc: 'We identify air leakage paths, not just measure the result' },
+];
+
+const buildingTypes = [
+  'New Build Dwellings',
+  'Non-Domestic Buildings',
+  'Extensions Over 1,000m²',
+  'Pre-Retrofit Baseline',
+  'Passivhaus Certification',
+  'Quality Assurance Testing'
+];
+---
+
+<BaseLayout
+  title="Airtightness Testing Glasgow | Air Permeability Testing | Kanna Spatial"
+  description="Professional airtightness testing in Glasgow and West Scotland. BS EN ISO 9972 compliant air permeability tests for Building Regulations, Passivhaus, and retrofit projects."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full"
+      style="background: linear-gradient(135deg, rgba(224,122,95,0.04) 0%, transparent 60%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto relative">
+      <div class="inline-block py-1.5 px-4 rounded-full bg-kanna-warm/[0.08] mb-6">
+        <span class="text-[13px] tracking-[0.15em] uppercase text-kanna-warm font-semibold">Glasgow & West Scotland</span>
+      </div>
+
+      <h1 class="font-serif text-[clamp(40px,5vw,64px)] leading-[1.08] tracking-[-0.03em] mb-7 max-w-[700px]">
+        Airtightness Testing<br />
+        <span class="italic text-kanna-warm">in Glasgow</span>
+      </h1>
+
+      <p class="text-lg leading-relaxed text-kanna-dark/60 max-w-[560px] mb-10 font-light">
+        Professional air permeability testing for Building Regulations compliance, Passivhaus certification, and retrofit assessment. Based in Glasgow, serving the West of Scotland.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="/contact" class="text-[15px] text-white bg-kanna-warm hover:bg-kanna-warm-dark px-8 py-3.5 rounded-lg font-medium transition-colors">
+          Book a Test
+        </a>
+        <a href="/building-performance" class="text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors">
+          All Performance Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Our Service" color="warm" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        What you get
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {features.map(f => (
+          <div class="p-6 rounded-xl bg-kanna-bg border border-kanna-dark/[0.06]">
+            <h3 class="font-semibold text-base mb-2">{f.title}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDING TYPES -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Applications" color="warm" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-12">
+        When you need airtightness testing
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {buildingTypes.map(type => (
+          <div class="p-5 rounded-xl bg-white border border-kanna-dark/[0.06] flex items-center gap-4">
+            <div class="w-2 h-2 rounded-full bg-kanna-warm shrink-0"></div>
+            <span class="text-base">{type}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="py-20 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <SectionLabel text="Understanding Results" color="warm" />
+        <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-6">
+          What the numbers mean
+        </h2>
+        <div class="space-y-4 text-base leading-relaxed text-kanna-dark/60 font-light">
+          <p>
+            Results are expressed in m³/(h.m²) at 50 Pa — the volume of air passing through the envelope per hour, per square metre.
+          </p>
+          <div class="space-y-3 mt-6">
+            <div class="flex justify-between py-2 border-b border-kanna-dark/[0.06]">
+              <span class="font-medium text-kanna-dark">Building Regulations</span>
+              <span>10 m³/(h.m²) max</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-kanna-dark/[0.06]">
+              <span class="font-medium text-kanna-dark">Good Practice</span>
+              <span>5 m³/(h.m²)</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-kanna-dark/[0.06]">
+              <span class="font-medium text-kanna-dark">Passivhaus</span>
+              <span>~0.3-0.4 m³/(h.m²)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="h-[350px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border border-kanna-warm/10"
+        style="background: linear-gradient(135deg, rgba(224,122,95,0.08), rgba(224,122,95,0.02));"
+      >
+        Blower Door Test Photo
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Need airtightness testing in "
+    highlightWord="Glasgow?"
+    subtext="Get in touch to book a test. We can usually accommodate requests within a week."
+    primaryCta={{ label: "Book a Test", href: "/contact" }}
+    secondaryCta={{ label: "Call Us", href: "tel:+44" }}
+    accentColor="warm"
+  />
+</BaseLayout>

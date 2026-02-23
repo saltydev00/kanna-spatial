@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import ServicePillarCard from '../components/ServicePillarCard.astro';
+import CaseStudyCard from '../components/CaseStudyCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const stats = [
+  { num: '0.5mm', label: 'Scan Accuracy' },
+  { num: 'UK', label: 'Wide Coverage' },
+  { num: 'MCIAT', label: 'Chartered' },
+  { num: 'CAA', label: 'Drone Licensed' },
+];
+
+const whyKannaFeatures = [
+  {
+    num: '01',
+    title: 'Both Sides of the Picture',
+    desc: 'Most survey companies do scanning or performance testing. We do both — one team, one survey, one complete understanding of your building.'
+  },
+  {
+    num: '02',
+    title: 'We Understand Buildings',
+    desc: "A Chartered Architectural Technologist operates every survey. We don't just capture data — we interpret it in the context of how your building was designed and constructed."
+  },
+  {
+    num: '03',
+    title: 'Technology-Forward',
+    desc: 'LiDAR, drone thermography, digital twins, immersive 3D tours. We use the latest survey technology to deliver richer, more accurate, more useful data.'
+  },
+];
+
+const caseStudies = [
+  { title: 'Heritage Distillery Survey', category: 'Digital Capture', tags: 'LiDAR · Matterport · As-built', type: 'digital' as const, href: '/case-studies/heritage-distillery' },
+  { title: 'Council Housing Stock Thermal Survey', category: 'Building Performance', tags: 'Drone Thermography · Airtightness', type: 'performance' as const, href: '/case-studies/council-housing-thermal' },
+  { title: 'Commercial Office Digital Twin', category: 'Digital Capture + Performance', tags: 'Scan-to-BIM · U-values · Digital Twin', type: 'both' as const, href: '/case-studies/commercial-office-twin' },
+];
+
+const steps = [
+  { num: '1', title: 'Discovery', desc: 'We discuss your project, understand your requirements, and recommend the right survey approach.' },
+  { num: '2', title: 'Survey', desc: 'Our team arrives on site with the appropriate technology and captures everything you need.' },
+  { num: '3', title: 'Processing', desc: 'We process the raw data into deliverables — point clouds, BIM models, 3D tours, thermal reports, test certificates.' },
+  { num: '4', title: 'Delivery', desc: 'You receive your data, reports, and models in the formats you need, with a walkthrough of the findings.' },
+];
+
+const sectors = [
+  { name: 'Residential & Housing', desc: 'New build compliance, retrofit assessment, stock condition surveys' },
+  { name: 'Heritage & Conservation', desc: 'Measured building surveys, heritage recording, conservation documentation' },
+  { name: 'Commercial & Offices', desc: 'Digital twins, asset management, thermal performance audits' },
+  { name: 'Education', desc: 'Schools and campus surveys, condition assessments, energy performance' },
+  { name: 'Industrial', desc: 'Factory and warehouse surveys, thermal envelope assessment' },
+  { name: 'Public Sector', desc: 'Council buildings, libraries, healthcare facilities, civic infrastructure' },
+];
+
+const digitalCaptureIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <circle cx="12" cy="12" r="3" />
+  <line x1="3" y1="12" x2="9" y2="12" />
+  <line x1="15" y1="12" x2="21" y2="12" />
+  <line x1="12" y1="3" x2="12" y2="9" />
+  <line x1="12" y1="15" x2="12" y2="21" />
+</svg>`;
+
+const buildingPerformanceIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+  <circle cx="12" cy="12" r="4" />
+</svg>`;
+---
+
+<BaseLayout
+  title="Kanna Spatial | 3D Scanning, Digital Twins & Building Performance Surveys | UK"
+  description="Spatial technology and building performance consultancy. LiDAR scanning, Matterport 3D tours, airtightness testing, and thermography across the UK."
+>
+  <!-- Structured Data -->
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Kanna Spatial",
+    "description": "Spatial technology and building performance consultancy offering LiDAR scanning, 3D tours, airtightness testing, and thermography.",
+    "url": "https://kannaspatial.co.uk",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Glasgow",
+      "addressCountry": "GB"
+    },
+    "areaServed": "United Kingdom",
+    "priceRange": "$$"
+  })} />
+
+  <!-- HERO SECTION -->
+  <section class="min-h-screen flex flex-col justify-center py-[120px] pb-20 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <!-- Grid Background -->
+    <div
+      class="absolute inset-0 opacity-[0.03]"
+      style="background-image: linear-gradient(#1a1a2e 1px, transparent 1px), linear-gradient(90deg, #1a1a2e 1px, transparent 1px); background-size: 60px 60px;"
+    ></div>
+
+    <!-- Accent Shape -->
+    <div
+      class="absolute top-[10%] right-[-5%] w-[500px] h-[500px] rounded-full"
+      style="background: radial-gradient(circle, rgba(15,113,115,0.06) 0%, transparent 70%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto w-full relative">
+      <div class="fade-in">
+        <SectionLabel text="Spatial Technology & Building Performance" />
+
+        <h1 class="font-serif text-[length:var(--font-size-hero)] leading-[1.05] tracking-[-0.03em] mb-8 max-w-[800px]">
+          See Buildings<br />
+          <span class="italic text-kanna-teal">Differently</span>
+        </h1>
+      </div>
+
+      <div class="fade-in fade-in-delay-2">
+        <p class="text-[19px] leading-relaxed text-kanna-dark/65 max-w-[520px] mb-12 font-light">
+          From millimetre-accurate 3D scans to real-world thermal performance data — we give you the complete picture of your building.
+        </p>
+
+        <div class="flex gap-4 flex-wrap">
+          <a
+            href="/digital-capture"
+            class="inline-flex items-center gap-2 text-[15px] text-white bg-kanna-dark hover:bg-kanna-teal px-8 py-3.5 rounded-lg font-medium transition-colors"
+          >
+            Explore Services
+            <span class="text-lg">&rarr;</span>
+          </a>
+          <a
+            href="/case-studies"
+            class="inline-flex items-center gap-2 text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors"
+          >
+            View Case Studies
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="flex flex-wrap gap-8 md:gap-12 mt-20 pt-10 border-t border-kanna-dark/[0.08] fade-in fade-in-delay-4">
+        {stats.map(stat => (
+          <div>
+            <div class="font-serif text-2xl text-kanna-teal mb-1">{stat.num}</div>
+            <div class="text-xs tracking-wider uppercase text-kanna-dark/40 font-medium">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO PILLARS SECTION -->
+  <section class="py-[100px] px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="What We Do" />
+      <h2 class="font-serif text-[length:var(--font-size-section)] leading-[1.15] tracking-[-0.02em] mb-16 max-w-[600px]">
+        Two disciplines.<br />One complete picture.
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <ServicePillarCard
+          type="digital"
+          title="Digital Capture"
+          description="LiDAR scanning, 3D virtual tours, scan-to-BIM, and digital twins. We capture your building in extraordinary detail — every dimension, every surface."
+          tags={["LiDAR Scanning", "Scan-to-BIM", "3D Virtual Tours", "Digital Twins", "Heritage Recording", "Drone Surveys"]}
+          href="/digital-capture"
+          icon={digitalCaptureIcon}
+        />
+
+        <ServicePillarCard
+          type="performance"
+          title="Building Performance"
+          description="Airtightness testing, thermographic surveys, and in-situ U-values. We measure how your building actually performs — not how it was designed to."
+          tags={["Airtightness Testing", "Drone Thermography", "Thermal Imaging", "In-situ U-values", "PHPP Support", "Diagnostics"]}
+          href="/building-performance"
+          icon={buildingPerformanceIcon}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY KANNA SECTION -->
+  <section class="py-[100px] px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Why Kanna" />
+      <h2 class="font-serif text-[length:var(--font-size-section)] leading-[1.2] tracking-[-0.02em] mb-16 max-w-[500px]">
+        Not just data.<br /><span class="italic text-kanna-teal">Understanding.</span>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {whyKannaFeatures.map(feature => (
+          <div class="py-8 fade-in">
+            <div class="font-serif text-[42px] text-kanna-teal/15 mb-5">{feature.num}</div>
+            <h3 class="text-lg font-semibold mb-3.5 tracking-[-0.01em]">{feature.title}</h3>
+            <p class="text-[15px] leading-relaxed text-kanna-dark/55 font-light">{feature.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES PREVIEW -->
+  <section class="py-[100px] px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <div class="flex justify-between items-end mb-12 flex-wrap gap-4">
+        <div>
+          <SectionLabel text="Selected Work" />
+          <h2 class="font-serif text-[length:var(--font-size-section)] tracking-[-0.02em]">
+            Case Studies
+          </h2>
+        </div>
+        <a href="/case-studies" class="text-sm text-kanna-teal font-medium hover:underline">View all &rarr;</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {caseStudies.map(study => (
+          <CaseStudyCard {...study} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-[100px] px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="How It Works" />
+      <h2 class="font-serif text-[length:var(--font-size-section)] tracking-[-0.02em] mb-16 max-w-[600px]">
+        From enquiry to insight in four steps.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {steps.map((step, i) => (
+          <div class="relative fade-in" style={`transition-delay: ${i * 0.1}s`}>
+            <div class="w-10 h-10 rounded-full bg-kanna-teal text-white flex items-center justify-center font-semibold text-sm mb-4">
+              {step.num}
+            </div>
+            <h3 class="text-base font-semibold mb-2">{step.title}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light leading-relaxed">{step.desc}</p>
+            {i < steps.length - 1 && (
+              <div class="hidden lg:block absolute top-5 left-14 w-[calc(100%-3.5rem)] border-t border-dashed border-kanna-dark/10"></div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS -->
+  <section class="py-[100px] px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Sectors" />
+      <h2 class="font-serif text-[length:var(--font-size-section)] tracking-[-0.02em] mb-12 max-w-[600px]">
+        Built environment expertise across sectors.
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {sectors.map(sector => (
+          <div class="p-6 rounded-xl bg-kanna-bg border border-kanna-dark/[0.06] hover:border-kanna-teal/20 hover:bg-kanna-teal-light/10 transition-all duration-300 fade-in">
+            <h3 class="text-base font-semibold mb-1.5">{sector.name}</h3>
+            <p class="text-sm text-kanna-dark/55 font-light">{sector.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <CTABanner
+    headline="Ready to see your building "
+    highlightWord="differently?"
+    subtext="Whether you need a 3D scan, an airtightness test, or a complete building survey — let's talk."
+    primaryCta={{ label: "Book a Discovery Call", href: "/contact" }}
+    secondaryCta={{ label: "Request a Quote", href: "/contact" }}
+  />
+</BaseLayout>

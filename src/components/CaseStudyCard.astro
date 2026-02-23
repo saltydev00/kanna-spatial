@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  tags: string;
+  href: string;
+  type: 'digital' | 'performance' | 'both';
+}
+
+const { title, category, tags, href, type } = Astro.props;
+
+const colorMap = {
+  digital: '#0f7173',
+  performance: '#e07a5f',
+  both: '#1a1a2e'
+};
+
+const color = colorMap[type];
+---
+
+<a
+  href={href}
+  class="group block cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+>
+  <!-- Image Placeholder -->
+  <div
+    class="h-60 rounded-xl mb-5 flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border"
+    style={`background: linear-gradient(135deg, ${color}15, ${color}08); border-color: ${color}15;`}
+  >
+    Project Image
+  </div>
+
+  <!-- Category -->
+  <p
+    class="text-xs font-semibold tracking-wider uppercase mb-2"
+    style={`color: ${color};`}
+  >
+    {category}
+  </p>
+
+  <!-- Title -->
+  <h3 class="font-serif text-[22px] font-normal mb-2">
+    {title}
+  </h3>
+
+  <!-- Tags -->
+  <p class="text-[13px] text-kanna-dark/40">
+    {tags}
+  </p>
+</a>

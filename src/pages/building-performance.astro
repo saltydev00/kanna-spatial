@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const services = [
+  {
+    title: 'Airtightness Testing',
+    description: 'We conduct air permeability tests to BS EN ISO 9972 using calibrated blower door equipment. Whether you need compliance testing for Building Regulations, pre-retrofit baseline data, or quality assurance checks during construction, we deliver accurate, certified results.',
+    deliverables: 'Air permeability test certificate, identified leakage paths, recommendations for improvement',
+    standard: 'BS EN ISO 9972',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <circle cx="14" cy="14" r="10" /><path d="M9 14C9 14 11 10 14 10C17 10 19 14 19 14C19 14 17 18 14 18C11 18 9 14 9 14Z" />
+      <circle cx="14" cy="14" r="2" />
+    </svg>`
+  },
+  {
+    title: 'Drone Thermographic Surveys',
+    description: 'Large-scale thermal imaging from our CAA-licensed drone platform. We survey entire building elevations, roofs, and estates quickly and efficiently, identifying thermal anomalies, insulation defects, moisture ingress, and heat loss patterns.',
+    deliverables: 'Calibrated thermal images, annotated report with defect identification, RGB comparison imagery',
+    standard: 'CAA Licensed',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <rect x="6" y="8" width="16" height="12" rx="2" />
+      <path d="M6 12H22" /><path d="M10 8V6" /><path d="M18 8V6" />
+      <circle cx="14" cy="17" r="2" />
+    </svg>`
+  },
+  {
+    title: 'Handheld Thermographic Surveys',
+    description: 'Detailed, close-range thermal imaging for internal and external building inspections. We identify thermal bridges, insulation gaps, air leakage paths, moisture issues, and underfloor heating faults with precision.',
+    deliverables: 'Thermal survey report, calibrated thermal images with annotations, defect schedule',
+    standard: 'Calibrated Equipment',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <rect x="8" y="3" width="12" height="22" rx="2" /><line x1="8" y1="19" x2="20" y2="19" />
+      <path d="M12 8L14 12L16 8" /><circle cx="14" cy="22" r="1" />
+    </svg>`
+  },
+  {
+    title: 'In-Situ U-Value Measurement',
+    description: 'Direct measurement of how much heat passes through your building fabric under real conditions. Unlike calculated U-values, in-situ measurement tells you what your walls, roofs, and floors are actually doing — essential for retrofit planning.',
+    deliverables: 'Measured U-value report, comparison with design values, recommendations for improvement',
+    standard: 'BS ISO 9869-1',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <path d="M14 4V24" /><path d="M10 8H18" /><path d="M8 12H20" /><path d="M10 16H18" /><path d="M12 20H16" />
+      <circle cx="14" cy="4" r="2" /><path d="M11 24H17" />
+    </svg>`
+  },
+  {
+    title: 'Thermal Bridge Assessment',
+    description: 'Identification and quantification of thermal bridges — the junctions and details where heat bypasses your insulation. Critical for retrofit design, Passivhaus projects, and understanding real heat loss.',
+    deliverables: 'Thermal bridge analysis report, psi-value calculations, design recommendations',
+    standard: 'Psi-value calculations',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <path d="M4 20H12V8H24" /><path d="M8 20V14" stroke-dasharray="3 2" />
+      <path d="M18 8V14" stroke-dasharray="3 2" /><circle cx="12" cy="14" r="2" />
+    </svg>`
+  },
+  {
+    title: 'PHPP Energy Modelling Support',
+    description: 'We provide measured input data for Passivhaus Planning Package (PHPP) models — real airtightness results, measured U-values, and thermal bridge values that make your energy model reflect reality, not assumptions.',
+    deliverables: 'PHPP-ready data inputs, supporting test certificates, consultation on building performance',
+    standard: 'PHPP compatible',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.2">
+      <path d="M4 24L10 16L16 20L24 8" /><circle cx="24" cy="8" r="2" />
+      <path d="M4 24H24" opacity="0.3" />
+    </svg>`
+  }
+];
+
+const stats = [
+  { num: 'Up to 5×', label: 'Gap between designed and actual energy use' },
+  { num: '£30bn', label: 'Annual cost of the performance gap to the UK' },
+  { num: '80%', label: "Of 2050's buildings already exist today" },
+];
+
+const standards = [
+  'BS EN ISO 9972', 'BS ISO 9869-1', 'Building Regs Part L',
+  'MCIAT Chartered', 'CAA Licensed', 'Calibrated Equipment'
+];
+---
+
+<BaseLayout
+  title="Airtightness Testing & Thermographic Surveys | Building Performance | Kanna Spatial"
+  description="Professional airtightness testing (BS EN ISO 9972), drone and handheld thermography, and in-situ U-value measurement across the UK. Real performance data for smarter building decisions."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)] relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full"
+      style="background: linear-gradient(135deg, rgba(224,122,95,0.04) 0%, transparent 60%);"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto relative">
+      <div class="inline-block py-1.5 px-4 rounded-full bg-kanna-warm/[0.08] mb-6">
+        <span class="text-[13px] tracking-[0.15em] uppercase text-kanna-warm font-semibold">Building Performance</span>
+      </div>
+
+      <h1 class="font-serif text-[clamp(44px,6vw,72px)] leading-[1.08] tracking-[-0.03em] mb-7 max-w-[700px]">
+        How your building<br />
+        <span class="italic text-kanna-warm">really performs.</span>
+      </h1>
+
+      <p class="text-lg leading-relaxed text-kanna-dark/60 max-w-[560px] mb-10 font-light">
+        We test, measure, and diagnose how buildings actually perform — not how they were designed to. Using calibrated airtightness testing, thermal imaging, and in-situ measurement, we give you the hard data you need to make informed decisions.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="/contact" class="text-[15px] text-white bg-kanna-warm hover:bg-kanna-warm-dark px-8 py-3.5 rounded-lg font-medium transition-colors">
+          Book a Test
+        </a>
+        <a href="/case-studies" class="text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors">
+          View Case Studies
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE GAP STATS -->
+  <section class="py-16 px-[clamp(24px,4vw,64px)] bg-kanna-dark">
+    <div class="max-w-[1200px] mx-auto">
+      <p class="text-[13px] tracking-[0.2em] uppercase text-kanna-warm font-semibold mb-8 text-center">The Performance Gap</p>
+      <div class="flex flex-wrap justify-center gap-16 md:gap-20">
+        {stats.map(stat => (
+          <div class="text-center">
+            <div class="font-serif text-[40px] text-kanna-warm mb-2">{stat.num}</div>
+            <div class="text-[13px] text-white/45 max-w-[180px] leading-relaxed font-light">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="py-24 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Our Services" color="warm" />
+      <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-14 max-w-[500px]">
+        Six ways to measure your building.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {services.map(service => (
+          <ServiceCard
+            type="performance"
+            title={service.title}
+            description={service.description}
+            deliverables={service.deliverables}
+            standard={service.standard}
+            icon={service.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY MEASURE -->
+  <section class="py-24 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+      <div>
+        <SectionLabel text="Why Measure" color="warm" />
+        <h2 class="font-serif text-[clamp(32px,3.5vw,44px)] tracking-[-0.02em] mb-6">
+          The gap between design <span class="italic text-kanna-warm">and reality.</span>
+        </h2>
+        <p class="text-base leading-relaxed text-kanna-dark/60 font-light mb-6">
+          Buildings rarely perform as designed. Research consistently shows a significant "performance gap" between predicted and actual energy use. Our testing bridges that gap — giving you the evidence to make better decisions, prove compliance, secure funding, and deliver buildings that actually work.
+        </p>
+        <p class="text-base leading-relaxed text-kanna-dark/60 font-light">
+          Whether you're planning a retrofit, verifying new construction, or building an evidence base for funding applications — measured data beats assumptions every time.
+        </p>
+      </div>
+      <div
+        class="h-[400px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/20 tracking-wider uppercase border border-kanna-warm/10"
+        style="background: linear-gradient(135deg, rgba(224,122,95,0.08), rgba(224,122,95,0.02));"
+      >
+        Thermal Image Placeholder
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARDS -->
+  <section class="py-16 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto text-center">
+      <p class="text-[13px] tracking-[0.2em] uppercase text-kanna-dark/35 font-semibold mb-8">Standards & Accreditations</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        {standards.map(std => (
+          <div class="py-3 px-6 rounded-lg border border-kanna-dark/[0.08] text-[13px] font-medium text-kanna-dark/50 tracking-[0.02em]">
+            {std}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Need to know how your building "
+    highlightWord="really performs?"
+    subtext="From a single airtightness test to a full estate-wide thermal survey — we'll scope the right approach for your project."
+    primaryCta={{ label: "Book a Test", href: "/contact" }}
+    secondaryCta={{ label: "Request a Quote", href: "/contact" }}
+    accentColor="warm"
+  />
+</BaseLayout>

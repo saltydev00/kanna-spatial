@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const credentials = [
+  { abbr: 'MCIAT', title: 'Chartered Architectural Technologist', detail: 'CIAT, June 2022' },
+  { abbr: 'CAA', title: 'Licensed Drone Operator', detail: 'Operator ID + Flyer ID' },
+  { abbr: 'Matterport', title: 'Matterport Pro 3 Operator', detail: 'Certified' },
+  { abbr: 'BS', title: 'Airtightness Testing', detail: 'BS EN ISO 9972' },
+  { abbr: 'Thermal', title: 'Thermographic Survey', detail: 'Calibrated Equipment' },
+  { abbr: 'Software', title: 'BIM & Processing', detail: 'Revit, AutoCAD, ReCap, PHPP' },
+];
+
+const values = [
+  {
+    title: 'Accuracy',
+    desc: "We measure twice. Our data is only useful if it's right."
+  },
+  {
+    title: 'Clarity',
+    desc: "No jargon for the sake of it. We explain what the data means, not just what it says."
+  },
+  {
+    title: 'Integration',
+    desc: "Capture and performance together. Because buildings don't exist in silos, and neither should their surveys."
+  },
+];
+---
+
+<BaseLayout
+  title="About Kanna Spatial | Chartered Architectural Technologist | Glasgow, UK"
+  description="Kanna Spatial is led by a Chartered Architectural Technologist with deep experience in building design, survey technology, and performance analysis. Based in Glasgow, working across the UK."
+>
+  <!-- HERO -->
+  <section class="pt-40 pb-24 px-[clamp(24px,4vw,64px)]">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <SectionLabel text="About Kanna" />
+        <h1 class="font-serif text-[clamp(40px,5vw,60px)] leading-[1.1] tracking-[-0.02em] mb-6">
+          Built on experience.<br />
+          <span class="italic text-kanna-teal">Powered by technology.</span>
+        </h1>
+        <p class="text-lg leading-relaxed text-kanna-dark/60 font-light">
+          Kanna was founded on a simple observation: the people who scan buildings and the people who test their performance rarely talk to each other. We bring both disciplines together under one roof — led by someone who understands buildings from the inside out.
+        </p>
+      </div>
+      <div
+        class="h-[400px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border border-kanna-teal/10"
+        style="background: linear-gradient(135deg, rgba(15,113,115,0.08), rgba(15,113,115,0.02));"
+      >
+        Connor Photo
+      </div>
+    </div>
+  </section>
+
+  <!-- THE STORY -->
+  <section class="py-24 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[800px] mx-auto">
+      <SectionLabel text="The Story" />
+      <h2 class="font-serif text-[clamp(32px,4vw,44px)] tracking-[-0.02em] mb-8">
+        Why Kanna exists
+      </h2>
+
+      <div class="space-y-6 text-base leading-relaxed text-kanna-dark/60 font-light">
+        <p>
+          After years working in architectural practice — designing buildings, coordinating construction, and wrestling with the gap between design intent and built reality — I kept running into the same problem. Clients needed accurate survey data, and they needed to know how their buildings actually performed. But they were hiring three different companies, getting three different reports, and none of them joined up.
+        </p>
+        <p>
+          Kanna brings it together. We capture the geometry with millimetre precision and measure the physics of how the building actually behaves. One team, one survey, one complete picture.
+        </p>
+        <p class="text-kanna-dark/80 italic border-l-2 border-kanna-teal pl-6 py-2">
+          The name Kanna comes from Old Norse — meaning to measure, to explore, to survey. It felt right for a company built on understanding buildings through technology.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section class="py-24 px-[clamp(24px,4vw,64px)] bg-kanna-bg">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Credentials" />
+      <h2 class="font-serif text-[clamp(32px,4vw,44px)] tracking-[-0.02em] mb-12">
+        Qualifications & certifications
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {credentials.map(cred => (
+          <div class="p-6 rounded-xl bg-white border border-kanna-dark/[0.06]">
+            <div class="font-serif text-2xl text-kanna-teal mb-2">{cred.abbr}</div>
+            <h3 class="font-semibold text-base mb-1">{cred.title}</h3>
+            <p class="text-sm text-kanna-dark/50 font-light">{cred.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="py-24 px-[clamp(24px,4vw,64px)] bg-white">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="How We Work" />
+      <h2 class="font-serif text-[clamp(32px,4vw,44px)] tracking-[-0.02em] mb-12">
+        Our values
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {values.map(value => (
+          <div>
+            <h3 class="text-lg font-semibold mb-3">{value.title}</h3>
+            <p class="text-base text-kanna-dark/55 font-light leading-relaxed">{value.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTABanner
+    headline="Want to work with "
+    highlightWord="us?"
+    subtext="We'd love to hear about your project. Whether it's a quick question or a full brief, get in touch."
+    primaryCta={{ label: "Get in Touch", href: "/contact" }}
+    secondaryCta={{ label: "View Our Work", href: "/case-studies" }}
+  />
+</BaseLayout>

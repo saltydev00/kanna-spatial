@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+const sortedPosts = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const categoryLabels: Record<string, string> = {
+  'digital-capture': 'Digital Capture',
+  'building-performance': 'Building Performance',
+  'industry': 'Industry News'
+};
+
+const categoryColors: Record<string, string> = {
+  'digital-capture': '#0f7173',
+  'building-performance': '#e07a5f',
+  'industry': '#1a1a2e'
+};
+---
+
+<BaseLayout
+  title="Blog | Kanna Spatial | Insights on 3D Scanning, Digital Twins & Building Performance"
+  description="Articles, guides, and insights on LiDAR scanning, airtightness testing, thermography, digital twins, and building performance from the Kanna Spatial team."
+>
+  <section class="pt-40 pb-16 px-[clamp(24px,4vw,64px)]">
+    <div class="max-w-[1200px] mx-auto">
+      <SectionLabel text="Knowledge" />
+      <h1 class="font-serif text-[length:var(--font-size-section)] tracking-[-0.02em] mb-4">
+        Insights
+      </h1>
+      <p class="text-lg text-kanna-dark/60 font-light max-w-[600px]">
+        Practical knowledge on spatial technology and building performance.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <section class="pb-8 px-[clamp(24px,4vw,64px)]">
+    <div class="max-w-[1200px] mx-auto">
+      <div class="flex flex-wrap gap-3">
+        <button class="filter-btn active py-2 px-5 rounded-full text-sm font-medium transition-colors" data-filter="all">
+          All
+        </button>
+        <button class="filter-btn py-2 px-5 rounded-full text-sm font-medium transition-colors" data-filter="digital-capture">
+          Digital Capture
+        </button>
+        <button class="filter-btn py-2 px-5 rounded-full text-sm font-medium transition-colors" data-filter="building-performance">
+          Building Performance
+        </button>
+        <button class="filter-btn py-2 px-5 rounded-full text-sm font-medium transition-colors" data-filter="industry">
+          Industry News
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Grid -->
+  <section class="pb-24 px-[clamp(24px,4vw,64px)]">
+    <div class="max-w-[1200px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="blog-grid">
+        {sortedPosts.map(post => (
+          <a
+            href={`/blog/${post.slug}`}
+            class="blog-card group block bg-white rounded-2xl border border-kanna-dark/[0.06] overflow-hidden hover:border-kanna-teal/20 transition-all duration-300"
+            data-category={post.data.category}
+          >
+            <!-- Image Placeholder -->
+            <div
+              class="h-48 flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase"
+              style={`background: linear-gradient(135deg, ${categoryColors[post.data.category]}10, ${categoryColors[post.data.category]}05);`}
+            >
+              Featured Image
+            </div>
+
+            <div class="p-6">
+              <!-- Category & Date -->
+              <div class="flex items-center gap-3 mb-3">
+                <span
+                  class="text-[11px] font-semibold tracking-wider uppercase"
+                  style={`color: ${categoryColors[post.data.category]};`}
+                >
+                  {categoryLabels[post.data.category]}
+                </span>
+                <span class="text-kanna-dark/30">·</span>
+                <span class="text-[11px] text-kanna-dark/40">
+                  {post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-serif text-xl mb-2 group-hover:text-kanna-teal transition-colors line-clamp-2">
+                {post.data.title}
+              </h3>
+
+              <!-- Description -->
+              <p class="text-sm text-kanna-dark/50 font-light line-clamp-2 mb-4">
+                {post.data.description}
+              </p>
+
+              <!-- Read Time -->
+              {post.data.readTime && (
+                <span class="text-xs text-kanna-dark/40">{post.data.readTime}</span>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .filter-btn {
+    background: transparent;
+    color: rgba(26, 26, 46, 0.5);
+    border: 1px solid rgba(26, 26, 46, 0.1);
+  }
+  .filter-btn:hover {
+    border-color: rgba(26, 26, 46, 0.2);
+    color: rgba(26, 26, 46, 0.7);
+  }
+  .filter-btn.active {
+    background: #1a1a2e;
+    color: white;
+    border-color: #1a1a2e;
+  }
+  .blog-card.hidden {
+    display: none;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.blog-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  });
+</script>
