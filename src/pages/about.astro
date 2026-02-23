@@ -1,7 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import CTABanner from '../components/CTABanner.astro';
+
+// Import founder image
+import founderImage from '../assets/images/connor-airtightness-testing.jpg';
 
 const credentials = [
   { abbr: 'MCIAT', title: 'Chartered Architectural Technologist', detail: 'CIAT, June 2022' },
@@ -45,11 +49,15 @@ const values = [
           Kanna was founded on a simple observation: the people who scan buildings and the people who test their performance rarely talk to each other. We bring both disciplines together under one roof — led by someone who understands buildings from the inside out.
         </p>
       </div>
-      <div
-        class="h-[400px] rounded-2xl flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border border-kanna-teal/10"
-        style="background: linear-gradient(135deg, rgba(15,113,115,0.08), rgba(15,113,115,0.02));"
-      >
-        Connor Photo
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-br from-kanna-teal/10 to-transparent rounded-3xl"></div>
+        <Image
+          src={founderImage}
+          alt="Connor Milton, founder of Kanna Spatial, conducting airtightness testing on site"
+          class="rounded-2xl shadow-lg relative h-[400px] w-full object-cover"
+          widths={[400, 600, 800]}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+        />
       </div>
     </div>
   </section>

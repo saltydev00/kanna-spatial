@@ -1,9 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import ServicePillarCard from '../components/ServicePillarCard.astro';
 import CaseStudyCard from '../components/CaseStudyCard.astro';
 import CTABanner from '../components/CTABanner.astro';
+
+// Import images
+import heroImage from '../assets/images/point-cloud-heritage.jpg';
+import caseStudy1Image from '../assets/images/tower-block-photogrammetry.jpg';
+import caseStudy2Image from '../assets/images/retrotec-blower-door.jpg';
+import caseStudy3Image from '../assets/images/point-cloud-heritage.jpg';
 
 const stats = [
   { num: '0.5mm', label: 'Scan Accuracy' },
@@ -31,9 +38,9 @@ const whyKannaFeatures = [
 ];
 
 const caseStudies = [
-  { title: 'Heritage Distillery Survey', category: 'Digital Capture', tags: 'LiDAR · Matterport · As-built', type: 'digital' as const, href: '/case-studies/heritage-distillery' },
-  { title: 'Council Housing Stock Thermal Survey', category: 'Building Performance', tags: 'Drone Thermography · Airtightness', type: 'performance' as const, href: '/case-studies/council-housing-thermal' },
-  { title: 'Commercial Office Digital Twin', category: 'Digital Capture + Performance', tags: 'Scan-to-BIM · U-values · Digital Twin', type: 'both' as const, href: '/case-studies/commercial-office-twin' },
+  { title: 'Heritage Distillery Survey', category: 'Digital Capture', tags: 'LiDAR · Matterport · As-built', type: 'digital' as const, href: '/case-studies/heritage-distillery', image: caseStudy1Image, imageAlt: 'Photogrammetry capture of multi-storey tower block showing detailed facade survey' },
+  { title: 'Council Housing Stock Thermal Survey', category: 'Building Performance', tags: 'Drone Thermography · Airtightness', type: 'performance' as const, href: '/case-studies/council-housing-thermal', image: caseStudy2Image, imageAlt: 'Retrotec blower door equipment set up for airtightness testing' },
+  { title: 'Commercial Office Digital Twin', category: 'Digital Capture + Performance', tags: 'Scan-to-BIM · U-values · Digital Twin', type: 'both' as const, href: '/case-studies/commercial-office-twin', image: caseStudy3Image, imageAlt: 'Point cloud scan of heritage building interior' },
 ];
 
 const steps = [
@@ -102,34 +109,52 @@ const buildingPerformanceIcon = `<svg width="24" height="24" viewBox="0 0 24 24"
     ></div>
 
     <div class="max-w-[1200px] mx-auto w-full relative">
-      <div class="fade-in">
-        <SectionLabel text="Spatial Technology & Building Performance" />
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="fade-in">
+            <SectionLabel text="Spatial Technology & Building Performance" />
 
-        <h1 class="font-serif text-[length:var(--font-size-hero)] leading-[1.05] tracking-[-0.03em] mb-8 max-w-[800px]">
-          See Buildings<br />
-          <span class="italic text-kanna-teal">Differently</span>
-        </h1>
-      </div>
+            <h1 class="font-serif text-[length:var(--font-size-hero)] leading-[1.05] tracking-[-0.03em] mb-8 max-w-[800px]">
+              See Buildings<br />
+              <span class="italic text-kanna-teal">Differently</span>
+            </h1>
+          </div>
 
-      <div class="fade-in fade-in-delay-2">
-        <p class="text-[19px] leading-relaxed text-kanna-dark/65 max-w-[520px] mb-12 font-light">
-          From millimetre-accurate 3D scans to real-world thermal performance data — we give you the complete picture of your building.
-        </p>
+          <div class="fade-in fade-in-delay-2">
+            <p class="text-[19px] leading-relaxed text-kanna-dark/65 max-w-[520px] mb-12 font-light">
+              From millimetre-accurate 3D scans to real-world thermal performance data — we give you the complete picture of your building.
+            </p>
 
-        <div class="flex gap-4 flex-wrap">
-          <a
-            href="/digital-capture"
-            class="inline-flex items-center gap-2 text-[15px] text-white bg-kanna-dark hover:bg-kanna-teal px-8 py-3.5 rounded-lg font-medium transition-colors"
-          >
-            Explore Services
-            <span class="text-lg">&rarr;</span>
-          </a>
-          <a
-            href="/case-studies"
-            class="inline-flex items-center gap-2 text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors"
-          >
-            View Case Studies
-          </a>
+            <div class="flex gap-4 flex-wrap">
+              <a
+                href="/digital-capture"
+                class="inline-flex items-center gap-2 text-[15px] text-white bg-kanna-dark hover:bg-kanna-teal px-8 py-3.5 rounded-lg font-medium transition-colors"
+              >
+                Explore Services
+                <span class="text-lg">&rarr;</span>
+              </a>
+              <a
+                href="/case-studies"
+                class="inline-flex items-center gap-2 text-[15px] text-kanna-dark bg-transparent border border-kanna-dark/15 hover:border-kanna-dark/30 px-8 py-3.5 rounded-lg font-medium transition-colors"
+              >
+                View Case Studies
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hidden lg:block fade-in fade-in-delay-3">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-br from-kanna-teal/10 to-transparent rounded-3xl"></div>
+            <Image
+              src={heroImage}
+              alt="Point cloud scan of heritage building interior showing detailed 3D capture"
+              class="rounded-2xl shadow-2xl relative"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
         </div>
       </div>
 

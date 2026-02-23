@@ -1,13 +1,18 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
   title: string;
   category: string;
   tags: string;
   href: string;
   type: 'digital' | 'performance' | 'both';
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
-const { title, category, tags, href, type } = Astro.props;
+const { title, category, tags, href, type, image, imageAlt } = Astro.props;
 
 const colorMap = {
   digital: '#0f7173',
@@ -22,13 +27,25 @@ const color = colorMap[type];
   href={href}
   class="group block cursor-pointer transition-transform duration-300 hover:-translate-y-1"
 >
-  <!-- Image Placeholder -->
-  <div
-    class="h-60 rounded-xl mb-5 flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border"
-    style={`background: linear-gradient(135deg, ${color}15, ${color}08); border-color: ${color}15;`}
-  >
-    Project Image
-  </div>
+  <!-- Image -->
+  {image ? (
+    <div class="h-60 rounded-xl mb-5 overflow-hidden">
+      <Image
+        src={image}
+        alt={imageAlt || title}
+        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        widths={[400, 600, 800]}
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      />
+    </div>
+  ) : (
+    <div
+      class="h-60 rounded-xl mb-5 flex items-center justify-center text-[13px] text-kanna-dark/25 tracking-wider uppercase border"
+      style={`background: linear-gradient(135deg, ${color}15, ${color}08); border-color: ${color}15;`}
+    >
+      Project Image
+    </div>
+  )}
 
   <!-- Category -->
   <p
